@@ -33,3 +33,20 @@ export const getEurQuotation = async () => {
         return 0
     }
 }
+
+export const getBtcQuotation = async () => {
+    try{
+        const request = await fetch(baseUrl + 'BTC-BRL')
+        const json = await request.json()
+
+        if(json.BTCBRL){
+            const quotation = parseFloat(json.BTCBRL.ask)
+            console.log(quotation)
+            return quotation
+        }
+
+        return 0
+    }catch(error){
+        return 0
+    }
+}

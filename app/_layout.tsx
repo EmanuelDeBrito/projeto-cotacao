@@ -13,6 +13,10 @@ const RootLayout = () => {
                     name="euro"
                     options={{ title: 'Euro' }}
                 />
+                <Drawer.Screen 
+                    name="bitcoin"
+                    options={{ title: 'Bitcoin' }}
+                />
             </Drawer>
         </GestureHandlerRootView>
     )

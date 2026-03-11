@@ -34,7 +34,7 @@ const Screen = () => {
 
             {!loading && 
                 <View style={styles.infoArea}>
-                    <Subtitle label="O euro está:" />
+                    <Subtitle label="O euro está valendo:" />
                     <Title price={quotationValue} />
                     <Button 
                         label="Atualizar"

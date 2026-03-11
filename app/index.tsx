@@ -34,7 +34,7 @@ const Screen = () => {
 
             {!loading && 
                 <View style={styles.infoArea}>
-                    <Subtitle label="O dólar americano está:" />
+                    <Subtitle label="O dólar americano está valendo:" />
                     <Title price={quotationValue} />
                     <Button 
                         label="Atualizar"
