@@ -2,11 +2,23 @@ import { View, Text, Image, StyleSheet } from "react-native"
 import { Subtitle } from "../components/subtitle"
 import { Title } from "../components/title"
 import { Button } from "../components/button"
+import { useEffect, useState } from "react"
+import { getUsdQuotation } from "../services/awesome-api"
 
 const Screen = () => {
-    const currencyCotation = () => {
+    const [quotationValue, setQuotationValue] = useState<number>(0)
+    const [loading, setLoading] = useState(false)
 
+    const currencyCotation = async () => {
+        setLoading(true)
+        const response = await getUsdQuotation()
+        setQuotationValue(response)
+        setLoading(false)
     }
+
+    useEffect(() => {
+        currencyCotation()
+    }, [])
 
     return(
         <View style={styles.container}>
@@ -16,14 +28,20 @@ const Screen = () => {
                 resizeMode="contain"
             />
 
-            <View style={styles.infoArea}>
-                <Subtitle label="O dólar americano está:" />
-                <Title price={99} />
-                <Button 
-                    label="Atualizar"
-                    onPress={currencyCotation}
-                />
-            </View>
+            {loading &&
+                <Subtitle label="Carregando..." />
+            }
+
+            {!loading && 
+                <View style={styles.infoArea}>
+                    <Subtitle label="O dólar americano está:" />
+                    <Title price={quotationValue} />
+                    <Button 
+                        label="Atualizar"
+                        onPress={currencyCotation}
+                    />
+                </View>
+            }
         </View>
     )
 }
